@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf7ff"/>
+      <stop offset="1" stop-color="#6cc4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="88" height="31" fill="#0a0f15"/>
+  <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#26313f"/>
+  <g stroke="url(#g)" stroke-width="1.9" stroke-linecap="round" transform="translate(10 15.5)">
+    <path d="M0 -6.5V6.5"/>
+    <path d="M-5.6 -3.2L5.6 3.2"/>
+    <path d="M5.6 -3.2L-5.6 3.2"/>
+  </g>
+  <text x="23" y="17.5" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7" font-weight="bold" fill="#f5f9ff" letter-spacing="0.3" textLength="54" lengthAdjust="spacingAndGlyphs">NIXGRAM</text>
+  <text x="23" y="25" font-family="Verdana, DejaVu Sans, sans-serif" font-size="4" fill="#8b95a7" letter-spacing="0.9">GITHUB</text>
+</svg>

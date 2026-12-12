@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <rect width="88" height="31" fill="#0a0f15"/>
+  <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#26313f"/>
+  <g fill="#8fd0ff">
+    <path d="M6.5 22a7.5 7.5 0 0 1 15 0z"/>
+    <rect x="9.4" y="5.6" width="1.7" height="4.2" rx="0.85" transform="rotate(-26 10.2 7.7)"/>
+    <rect x="17" y="5.6" width="1.7" height="4.2" rx="0.85" transform="rotate(26 17.8 7.7)"/>
+  </g>
+  <circle cx="11" cy="17.5" r="1.15" fill="#0a0f15"/>
+  <circle cx="17" cy="17.5" r="1.15" fill="#0a0f15"/>
+  <text x="27" y="14.5" font-family="Verdana, DejaVu Sans, sans-serif" font-size="5.6" fill="#8b95a7" letter-spacing="0.6">MADE ON</text>
+  <text x="27" y="23.5" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7" font-weight="bold" fill="#f5f9ff" letter-spacing="0.4" textLength="42" lengthAdjust="spacingAndGlyphs">ANDROID</text>
+</svg>
