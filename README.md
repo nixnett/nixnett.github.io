@@ -12,6 +12,8 @@
 - `style.css` — тема, раскладка, анимации
 - `mail.js` — сборка `mailto` из перевёрнутого адреса
 - `snow.js` — мягкий снег на canvas
+
+При правках `style.css` / `*.js` поднимай `?v=` в ссылках в `index.html`, иначе Chrome может отдать старую версию из кэша.
 - `fonts/` — Find Sans Pro (Light / Regular / Medium / Bold), WOFF2-сабсеты
 - `badges/` — бейджи 88×31
 - `favicon.svg`
