@@ -1,6 +1,6 @@
 # nixnett
 
-Личная визитка: `nixnett`, 14 y.o., main dev of [NixGram](https://github.com/nixnett/NixGram).
+Личная визитка: `nixnett`, 14 лет, main dev of [NixGram](https://github.com/nixnett/NixGram).
 
 Живой сайт: **https://nixnett.github.io/**
 
