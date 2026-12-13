@@ -128,9 +128,8 @@ nav {
   height: 42px;
   padding: 0 17px 0 14px;
   border-radius: 999px;
-  background: rgba(24, 32, 43, 0.62);
+  background: rgba(24, 32, 43, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
   font-size: 0.92rem;
   letter-spacing: -0.01em;
 }
@@ -149,9 +148,8 @@ nav {
   height: 42px;
   padding: 0;
   border-radius: 50%;
-  background: rgba(24, 32, 43, 0.62);
+  background: rgba(24, 32, 43, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
   color: var(--muted);
   cursor: pointer;
   transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -284,9 +282,8 @@ h1 .accent {
   height: 34px;
   padding: 0 15px;
   border-radius: 999px;
-  background: rgba(24, 32, 43, 0.6);
+  background: rgba(24, 32, 43, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(6px);
   font-size: 0.86rem;
   color: var(--warm);
 }
@@ -322,10 +319,9 @@ h1 .accent {
 .btn-primary:hover { background: #fff; opacity: 0.95; }
 
 .btn-ghost {
-  background: rgba(24, 32, 43, 0.55);
+  background: rgba(24, 32, 43, 0.74);
   border: 1px dashed rgba(255, 255, 255, 0.32);
   color: var(--warm);
-  backdrop-filter: blur(6px);
 }
 .btn-ghost::after {
   content: '\2197';
@@ -339,11 +335,10 @@ h1 .accent {
 /* ===== Панель справа ===== */
 .panel {
   position: relative;
-  background: linear-gradient(165deg, rgba(23, 31, 42, 0.86), rgba(10, 14, 20, 0.92));
+  background: linear-gradient(165deg, rgba(23, 31, 42, 0.95), rgba(10, 14, 20, 0.975));
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(20px, 2.8vw, 30px);
-  backdrop-filter: blur(10px);
   box-shadow:
     0 26px 70px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -484,8 +479,7 @@ footer .shell {
 }
 
 .qr-modal::backdrop {
-  background: rgba(4, 7, 12, 0.74);
-  backdrop-filter: blur(6px);
+  background: rgba(4, 7, 12, 0.8);
 }
 
 .qr-card {
@@ -577,7 +571,7 @@ footer .shell {
   .hero > :nth-child(4) { animation-delay: 210ms; }
   .hero > :nth-child(5) { animation-delay: 280ms; }
   .panel { animation: fade 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
-  .qr-modal[open] { animation: qr-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .qr-modal[open] { will-change: transform, opacity; animation: qr-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   .qr-modal[open]::backdrop { animation: qr-backdrop 300ms ease both; }
   .qr-modal[open].is-closing { animation: qr-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
   .qr-modal[open].is-closing::backdrop { animation: qr-backdrop-out 220ms ease both; }

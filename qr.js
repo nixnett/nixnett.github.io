@@ -38,6 +38,7 @@
     closeTimer = 0;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
+    document.dispatchEvent(new Event('snow:pause'));
   });
 
   /* анимация закрытия закончилась — убираем диалог */
@@ -67,5 +68,6 @@
   dialog.addEventListener('close', () => {
     closing = false;
     dialog.classList.remove('is-closing');
+    document.dispatchEvent(new Event('snow:resume'));
   });
 })();

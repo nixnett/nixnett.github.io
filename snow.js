@@ -102,7 +102,7 @@
   function resize() {
     w = window.innerWidth;
     h = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -110,7 +110,7 @@
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const target = Math.min(140, Math.max(36, Math.round((w * h) / 6000)));
+    const target = Math.min(110, Math.max(30, Math.round((w * h) / 8000)));
     if (flakes.length < target - 10 || flakes.length > target + 20) {
       flakes = Array.from({ length: target }, () => makeFlake(true));
     } else {
@@ -133,6 +133,10 @@
     if (document.hidden) stop();
     else start();
   });
+
+  /* модалка QR: пока она открыта, снег не тратит кадры */
+  document.addEventListener('snow:pause', stop);
+  document.addEventListener('snow:resume', start);
 
   const onModeChange = () => {
     if (still()) drawStatic();
