@@ -406,6 +406,18 @@ h1 .accent {
 .projects .name:hover { color: var(--ice); }
 .projects .name:hover::after { opacity: 0.85; transform: translate(0, 0); }
 
+.projects .app-icon {
+  flex: none;
+  width: 1.16em;
+  height: 1.16em;
+  align-self: center;
+  margin-right: 3px;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
+  transition: transform 180ms ease;
+}
+
+.projects .name:hover .app-icon { transform: scale(1.06); }
+
 .projects .role {
   margin: 6px 0 0;
   font-size: 0.9rem;
