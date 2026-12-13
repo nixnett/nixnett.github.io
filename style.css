@@ -473,6 +473,7 @@ footer .shell {
   .card-grid { padding: 36px 0 22px; }
   .lead { margin-top: 2px; }
   h1 { letter-spacing: -0.03em; }
+  footer { padding-bottom: 8px; }
   footer .shell { flex-direction: column; gap: 6px; }
 }
 
