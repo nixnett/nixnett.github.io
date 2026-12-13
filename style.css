@@ -50,7 +50,7 @@ html { background: var(--ink); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -447,7 +447,6 @@ footer .shell {
   .btn { width: 100%; }
   .card-grid { padding: 36px 0 44px; }
   h1 { letter-spacing: -0.03em; }
-  footer { padding-bottom: clamp(120px, 32vw, 180px); }
   footer .shell { flex-direction: column; gap: 6px; }
 }
 
