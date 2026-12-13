@@ -218,7 +218,22 @@ h1 .accent {
   height: 0.7em;
   margin-left: 0.12em;
   vertical-align: 0.06em;
+  overflow: visible;
   filter: drop-shadow(0 0 14px rgba(143, 208, 255, 0.28));
+}
+
+/* печать-подложка медленно поворачивается, как в .tgs */
+.dev-badge .disc {
+  transform-origin: 256px 256px;
+  animation: badge-turn 3s linear infinite;
+}
+
+@keyframes badge-turn {
+  to { transform: rotate(90deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-badge .disc { animation: none; }
 }
 
 .lead {
