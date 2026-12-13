@@ -1,8 +1,8 @@
 # nixnett
 
-Личная визитка: `nixnett`, 14 y.o., main dev of [NixGram](https://github.com/digitalmadd/NixGram).
+Личная визитка: `nixnett`, 14 y.o., main dev of [NixGram](https://github.com/nixnett/NixGram).
 
-Живой сайт: **https://digitalmadd.github.io/**
+Живой сайт: **https://nixnett.github.io/**
 
 Статика без сборки: открывается как обычный `index.html`.
 
