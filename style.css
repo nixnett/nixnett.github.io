@@ -348,7 +348,7 @@ h1 .accent {
 .projects li:last-child { padding-bottom: 18px; }
 
 .projects .name {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
   gap: 6px;
   font-size: clamp(1.35rem, 2.6vw, 1.68rem);
