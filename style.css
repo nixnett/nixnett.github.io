@@ -142,22 +142,35 @@ nav {
   border-radius: 5px;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 0.8rem;
+.qr-btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(24, 32, 43, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
   color: var(--muted);
-  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-.status i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ice);
-  box-shadow: 0 0 0 3px rgba(143, 208, 255, 0.14), 0 0 12px rgba(143, 208, 255, 0.55);
+.qr-btn svg {
+  display: block;
+  width: 20px;
+  height: 20px;
 }
+
+.qr-btn:hover {
+  color: var(--ice);
+  border-color: rgba(143, 208, 255, 0.3);
+  box-shadow: 0 0 18px rgba(143, 208, 255, 0.16);
+}
+
+.qr-btn:active { transform: scale(0.95); }
+.qr-btn:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 
 /* ===== Основной блок ===== */
 main {
@@ -440,6 +453,77 @@ footer .shell {
 .mail-text { color: var(--warm); transition: color 150ms ease; }
 .mail-text:hover { color: var(--ice); }
 
+/* ===== QR-код ===== */
+.qr-modal {
+  max-width: min(340px, 86vw);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--warm);
+}
+
+.qr-modal::backdrop {
+  background: rgba(4, 7, 12, 0.74);
+  backdrop-filter: blur(6px);
+}
+
+.qr-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: rgba(12, 18, 26, 0.97);
+  border: 1px solid rgba(143, 208, 255, 0.18);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6), 0 0 44px rgba(80, 160, 255, 0.08);
+}
+
+.qr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.qr-head p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+.qr-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.qr-close:hover { color: var(--warm); border-color: rgba(143, 208, 255, 0.3); background: rgba(143, 208, 255, 0.08); }
+.qr-close:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+
+.qr-plate {
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.qr-plate img { display: block; width: 100%; height: auto; border-radius: 8px; }
+
+.qr-hint {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ===== Анимации ===== */
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
@@ -449,9 +533,12 @@ footer .shell {
   from { opacity: 0; transform: translateY(18px) scale(0.99); }
 }
 
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(143, 208, 255, 0.14), 0 0 12px rgba(143, 208, 255, 0.55); }
-  50% { box-shadow: 0 0 0 6px rgba(143, 208, 255, 0.05), 0 0 18px rgba(143, 208, 255, 0.35); }
+@keyframes qr-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+
+@keyframes qr-backdrop {
+  from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -461,22 +548,20 @@ footer .shell {
   .hero > :nth-child(4) { animation-delay: 210ms; }
   .hero > :nth-child(5) { animation-delay: 280ms; }
   .panel { animation: fade 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
-  .status i { animation: pulse 3.2s ease-in-out infinite; }
+  .qr-modal[open] { animation: qr-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .qr-modal[open]::backdrop { animation: qr-backdrop 240ms ease both; }
 }
 
 /* ===== Менькие экраны ===== */
 @media (max-width: 480px) {
   .pill { height: 38px; padding: 0 14px 0 12px; font-size: 0.86rem; }
   .mark { width: 15px; height: 15px; }
-  .status { font-size: 0.74rem; }
+  .qr-btn { width: 38px; height: 38px; }
+  .qr-btn svg { width: 18px; height: 18px; }
   .btn { width: 100%; }
   .card-grid { padding: 36px 0 22px; }
   .lead { margin-top: 2px; }
   h1 { letter-spacing: -0.03em; }
   footer { padding-bottom: 8px; }
   footer .shell { flex-direction: column; gap: 0; line-height: 1.4; }
-}
-
-@media (max-width: 350px) {
-  .status { display: none; }
 }

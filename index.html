@@ -15,7 +15,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/findsans-light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/findsans-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -23,7 +23,18 @@
   <div class="shell">
     <nav aria-label="Навигация">
       <span class="pill"><img class="mark" src="favicon.svg" alt="" width="17" height="17">nixnett</span>
-      <span class="status"><i></i>на связи</span>
+      <button class="qr-btn" type="button" data-qr-open aria-label="Показать QR-код сайта" aria-haspopup="dialog">
+        <svg class="qr-icon" viewBox="75.4 77.8 370.4 370.4" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="30.11" d="M128.45 282.91C128.45 282.91 191.51 282.91 191.51 282.91C210.93 282.91 226.59 302.33 226.59 318.04C226.59 318.04 226.59 381.10 226.59 381.10C226.59 400.52 210.88 416.18 191.51 416.18C191.51 416.18 128.45 416.18 128.45 416.18C109.04 416.18 93.32 396.82 93.32 381.10C93.32 381.10 93.32 318.04 93.32 318.04C93.32 298.63 109.09 282.91 128.45 282.91C128.45 282.91 128.45 282.91 128.45 282.91Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="30.11" d="M319.87 92.87C319.87 92.87 382.93 92.87 382.93 92.87C402.34 92.87 418.06 112.23 418.06 127.95C418.06 127.95 418.06 191.01 418.06 191.01C418.06 210.42 402.29 226.14 382.93 226.14C382.93 226.14 319.87 226.14 319.87 226.14C300.45 226.14 284.79 206.72 284.79 191.01C284.79 191.01 284.79 127.95 284.79 127.95C284.79 108.53 300.50 92.87 319.87 92.87C319.87 92.87 319.87 92.87 319.87 92.87Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="30.11" d="M128.45 92.87C128.45 92.87 191.51 92.87 191.51 92.87C210.93 92.87 226.59 112.23 226.59 127.95C226.59 127.95 226.59 191.01 226.59 191.01C226.59 210.42 210.88 226.14 191.51 226.14C191.51 226.14 128.45 226.14 128.45 226.14C109.04 226.14 93.32 206.72 93.32 191.01C93.32 191.01 93.32 127.95 93.32 127.95C93.32 108.53 109.09 92.87 128.45 92.87C128.45 92.87 128.45 92.87 128.45 92.87Z"/>
+          <path fill="currentColor" d="M427.84 301.11C427.84 336.26 375.12 336.26 375.12 301.11C375.12 265.96 427.84 265.96 427.84 301.11C427.84 301.11 427.84 301.11 427.84 301.11Z"/>
+          <path fill="currentColor" d="M427.84 398.03C427.84 433.18 375.12 433.18 375.12 398.03C375.12 362.89 427.84 362.89 427.84 398.03C427.84 398.03 427.84 398.03 427.84 398.03Z"/>
+          <path fill="currentColor" d="M327.67 398.03C327.67 433.18 275.02 433.18 275.02 398.03C275.02 362.89 327.67 362.89 327.67 398.03C327.67 398.03 327.67 398.03 327.67 398.03Z"/>
+          <path fill="currentColor" d="M327.67 301.11C327.67 336.26 275.02 336.26 275.02 301.11C275.02 265.96 327.67 265.96 327.67 301.11C327.67 301.11 327.67 301.11 327.67 301.11Z"/>
+          <path fill="currentColor" d="M377.76 349.57C377.76 384.72 325.10 384.72 325.10 349.57C325.10 314.42 377.76 314.42 377.76 349.57C377.76 349.57 377.76 349.57 377.76 349.57Z"/>
+        </svg>
+      </button>
     </nav>
   </div>
 
@@ -78,7 +89,22 @@
     </div>
   </footer>
 
+
+  <dialog class="qr-modal" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="qr-card">
+      <div class="qr-head">
+        <p id="qr-title">nixnett.github.io</p>
+        <button class="qr-close" type="button" data-qr-close aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="qr-plate">
+        <img src="qr.svg" alt="QR-код на сайт nixnett.github.io" width="468" height="468">
+      </div>
+      <p class="qr-hint">Наведи камеру — откроется визитка</p>
+    </div>
+  </dialog>
+
   <script src="mail.js?v=4" defer></script>
   <script src="snow.js?v=3" defer></script>
+  <script src="qr.js?v=1" defer></script>
 </body>
 </html>
