@@ -214,17 +214,18 @@ h1 .accent {
 
 .dev-badge {
   display: inline-block;
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.12em;
-  vertical-align: 0.06em;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.06em;
+  vertical-align: -0.02em;
   overflow: visible;
   filter: drop-shadow(0 0 14px rgba(143, 208, 255, 0.28));
 }
 
 /* печать-подложка медленно поворачивается, как в .tgs */
 .dev-badge .disc {
-  transform-origin: 256px 256px;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
   animation: badge-turn 3s linear infinite;
 }
 
