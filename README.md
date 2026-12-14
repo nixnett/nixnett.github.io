@@ -2,10 +2,6 @@
 
 Личная визитка: `nixnett`, 16 лет, Main Developer [NixGram](https://github.com/nixnett/NixGram).
 
-Живой сайт: **https://nixnett.github.io/**
-
-Статика без сборки: открывается как обычный `index.html`.
-
 ## Файлы
 
 - `index.html` — разметка и весь текст
@@ -15,18 +11,3 @@
 - `fonts/` — Find Sans Pro (Light / Regular / Medium / Bold), WOFF2-сабсеты
 - `badges/` — бейджи 88×31
 - `favicon.svg`
-
-При правках `style.css` / `*.js` поднимай `?v=` в ссылках в `index.html`, иначе Chrome может отдать старую версию из кэша.
-
-## Шрифт
-
-Find Sans Pro © 2025 PawaPawa Type, лицензия SIL Open Font License 1.1.
-Тексты лицензии лежат в `fonts/LICENSE.txt` и `fonts/COPYRIGHT.txt`.
-
-## Локальный просмотр
-
-```sh
-python3 -m http.server 8123
-```
-
-Затем открыть `http://127.0.0.1:8123`.
