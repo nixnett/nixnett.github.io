@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#eaf7ff"/>
-      <stop offset="1" stop-color="#6cc4ff"/>
-    </linearGradient>
+    <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="46" cy="46" r="36">
+      <stop offset="0" stop-color="#d4edff" stop-opacity=".58"/>
+      <stop offset=".3" stop-color="#6cc4ff" stop-opacity=".5"/>
+      <stop offset=".68" stop-color="#2f7fd0" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#2f7fd0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="squircle"><rect width="64" height="64" rx="16"/></clipPath>
   </defs>
-  <rect width="64" height="64" rx="15" fill="#080c11"/>
-  <g stroke="url(#g)" stroke-width="5.5" stroke-linecap="round">
-    <path d="M32 13v38"/>
-    <path d="M15.5 22.5l33 19"/>
-    <path d="M48.5 22.5l-33 19"/>
+  <rect width="64" height="64" rx="16" fill="#07090c"/>
+  <g clip-path="url(#squircle)"><circle cx="46" cy="46" r="40" fill="url(#glow)"/></g>
+  <g stroke="#f5f9ff" stroke-width="5" stroke-linecap="round">
+    <path d="M18 20h28"/>
+    <path d="M18 32h28"/>
+    <path d="M18 44h16"/>
   </g>
 </svg>
