@@ -1,4 +1,4 @@
-/* Мягкий снег: один canvas, спрайт с градиентом, без теней в кадре.
+/* Мягкий снег на фоне: один canvas, спрайт с мягким краем, без свечения.
    Уважает prefers-reduced-motion и Data Saver: в этом случае — статичная крошка. */
 (() => {
   const canvas = document.getElementById('snow');
@@ -13,17 +13,22 @@
   const still = () => reduce.matches || Boolean(connection && connection.saveData);
   const rand = (min, max) => min + Math.random() * (max - min);
 
+  /* Спрайт: белая снежинка с мягким краем, без яркого ореола. */
   const sprite = (() => {
+    const size = 64;
     const c = document.createElement('canvas');
-    c.width = c.height = 64;
+    c.width = c.height = size;
     const g = c.getContext('2d');
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
     grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-    grad.addColorStop(0.25, 'rgba(245, 252, 255, 0.92)');
-    grad.addColorStop(0.55, 'rgba(196, 234, 255, 0.34)');
-    grad.addColorStop(1, 'rgba(180, 225, 255, 0)');
+    grad.addColorStop(0.42, 'rgba(252, 254, 255, 0.95)');
+    grad.addColorStop(0.66, 'rgba(233, 246, 255, 0.4)');
+    grad.addColorStop(0.86, 'rgba(222, 240, 255, 0.09)');
+    grad.addColorStop(1, 'rgba(216, 236, 255, 0)');
     g.fillStyle = grad;
-    g.fillRect(0, 0, 64, 64);
+    g.beginPath();
+    g.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+    g.fill();
     return c;
   })();
 
@@ -37,24 +42,23 @@
 
   function makeFlake(initial) {
     const depth = Math.random();
-    const r = 0.8 + depth * 2.6;
+    const r = 0.5 + Math.pow(depth, 1.15) * 1.5;
     return {
       x: Math.random() * w,
-      y: initial ? Math.random() * h : -20,
+      y: initial ? Math.random() * h : -rand(6, 70),
       r,
-      speed: 7 + depth * 30,
-      drift: rand(-4, 7),
-      sway: 3 + depth * 8,
-      swaySpeed: rand(0.3, 0.8),
+      speed: 10 + depth * 28,
+      drift: rand(-3, 5),
+      sway: 3 + depth * 7,
+      swaySpeed: rand(0.28, 0.62),
       phase: Math.random() * Math.PI * 2,
-      alpha: 0.18 + depth * 0.45,
-      size: r * 3.4
+      alpha: 0.24 + depth * 0.56,
+      size: r * 3.2
     };
   }
 
   function paint() {
     ctx.clearRect(0, 0, w, h);
-    ctx.globalCompositeOperation = 'lighter';
     for (const f of flakes) {
       ctx.globalAlpha = f.alpha;
       ctx.drawImage(sprite, f.x - f.size / 2, f.y - f.size / 2, f.size, f.size);
@@ -66,13 +70,14 @@
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     const t = now / 1000;
+    const wind = Math.sin(t * 0.16) * 2.4;
 
     for (const f of flakes) {
       f.y += f.speed * dt;
-      f.x += (f.drift + Math.sin(f.phase + t * f.swaySpeed * 2.2) * f.sway) * dt;
+      f.x += (f.drift + wind + Math.sin(f.phase + t * f.swaySpeed * 2.2) * f.sway) * dt;
 
       if (f.y - f.size > h + 12) {
-        f.y = -f.size - Math.random() * 40;
+        f.y = -f.size - Math.random() * 50;
         f.x = Math.random() * w;
       }
       if (f.x < -f.size) f.x = w + f.size;
@@ -110,8 +115,8 @@
     canvas.style.height = h + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const target = Math.min(110, Math.max(30, Math.round((w * h) / 8000)));
-    if (flakes.length < target - 10 || flakes.length > target + 20) {
+    const target = Math.min(190, Math.max(36, Math.round((w * h) / 3000)));
+    if (flakes.length < target - 12 || flakes.length > target + 24) {
       flakes = Array.from({ length: target }, () => makeFlake(true));
     } else {
       for (const f of flakes) {
@@ -133,10 +138,6 @@
     if (document.hidden) stop();
     else start();
   });
-
-  /* модалка QR: пока она открыта, снег не тратит кадры */
-  document.addEventListener('snow:pause', stop);
-  document.addEventListener('snow:resume', start);
 
   const onModeChange = () => {
     if (still()) drawStatic();

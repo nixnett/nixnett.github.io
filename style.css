@@ -550,12 +550,27 @@ footer .shell {
 .mail-text:hover { color: var(--ice); }
 
 /* ===== QR-код ===== */
+/* Диалог растянут на весь экран: снег внутри него всегда совпадает
+   с окном, а карточка центрируется. */
 .qr-modal {
-  max-width: min(340px, 86vw);
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
   padding: 0;
   border: 0;
+  overflow: visible;
   background: transparent;
   color: var(--warm);
+}
+
+.qr-modal[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .qr-modal::backdrop {
@@ -563,6 +578,9 @@ footer .shell {
 }
 
 .qr-card {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 86vw);
   padding: 18px;
   border-radius: 24px;
   background: rgba(12, 18, 26, 0.97);
@@ -651,9 +669,9 @@ footer .shell {
   .hero > :nth-child(4) { animation-delay: 210ms; }
   .hero > :nth-child(5) { animation-delay: 280ms; }
   .panel { animation: fade 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both; }
-  .qr-modal[open] { will-change: transform, opacity; animation: qr-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .qr-modal[open] .qr-card { will-change: transform, opacity; animation: qr-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   .qr-modal[open]::backdrop { animation: qr-backdrop 300ms ease both; }
-  .qr-modal[open].is-closing { animation: qr-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
+  .qr-modal[open].is-closing .qr-card { animation: qr-out 220ms cubic-bezier(0.4, 0, 1, 1) both; }
   .qr-modal[open].is-closing::backdrop { animation: qr-backdrop-out 220ms ease both; }
 }
 
