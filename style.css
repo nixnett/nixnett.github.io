@@ -345,54 +345,79 @@ h1 .accent {
   content: '';
   position: absolute;
   pointer-events: none;
-  background: url("snowcap.svg?v=1") center / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
 }
 
-.btn::before {
-  top: -7px;
-  left: 7%;
-  width: 86%;
-  height: 12px;
-}
-.btn-primary::before {
-  top: -8px;
-  height: 12px;
-}
-.btn-ghost::before {
-  transform: scaleX(-1);
-}
-.tag::before {
+.pill::before {
   top: -4px;
-  left: 12%;
-  width: 76%;
+  left: 14%;
+  width: 66%;
   height: 9px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  background-image: url("snow/snow-pill.svg?v=1");
+  filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.22));
+}
+
+.qr-btn::before {
+  top: -6px;
+  left: -2px;
+  width: 46px;
+  height: 48px;
+  background-image: url("snow/snow-round.svg?v=1");
+  filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.26));
+}
+
+.tag:nth-child(1)::before {
+  top: -4px;
+  left: 15%;
+  width: 68%;
+  height: 9px;
+  background-image: url("snow/snow-tag1.svg?v=1");
+  filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
 .tag:nth-child(2)::before {
-  transform: scaleX(-1);
-}
-.pill::before {
-  top: -3px;
+  top: -4px;
   left: 12%;
-  width: 70%;
-  height: 8px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  width: 72%;
+  height: 9px;
+  background-image: url("snow/snow-tag2.svg?v=1");
+  filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
-.qr-btn::before {
-  top: -3px;
-  left: 20%;
-  width: 60%;
-  height: 8px;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+.tag:nth-child(3)::before {
+  top: -4px;
+  left: 18%;
+  width: 64%;
+  height: 9px;
+  background-image: url("snow/snow-tag3.svg?v=1");
+  filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
+
+.btn-primary::before {
+  top: -9px;
+  left: 8%;
+  width: 84%;
+  height: 17px;
+  background-image: url("snow/snow-primary.svg?v=1");
+  filter: drop-shadow(0 2px 3px rgba(5, 12, 22, 0.22));
+}
+.btn-ghost::before {
+  top: -6px;
+  left: 6%;
+  width: 88%;
+  height: 16px;
+  background-image: url("snow/snow-ghost.svg?v=1");
+  filter: drop-shadow(0 2px 3px rgba(5, 12, 22, 0.24));
+}
+
 .panel::after {
-  top: -12px;
-  left: 5%;
-  width: 90%;
-  height: 21px;
+  top: -8px;
+  left: 6%;
+  width: 88%;
+  height: 19px;
   z-index: 2;
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+  background-image: url("snow/snow-panel.svg?v=1");
+  filter: drop-shadow(0 2px 4px rgba(5, 12, 22, 0.28));
 }
 
 /* ===== Панель справа ===== */
@@ -647,8 +672,8 @@ footer .shell {
   .qr-btn { width: 38px; height: 38px; }
   .qr-btn svg { width: 18px; height: 18px; }
   .btn { width: 100%; }
-  .btn::before { top: -11px; height: 20px; }
-  .btn-primary::before { top: -12px; height: 18px; }
+  .pill::before { top: -4px; height: 8px; }
+  .qr-btn::before { top: -5.4px; left: -1.8px; width: 41.6px; height: 43.4px; }
   .card-grid { padding: 36px 0 22px; }
   .lead { margin-top: 2px; }
   h1 { letter-spacing: -0.03em; }
