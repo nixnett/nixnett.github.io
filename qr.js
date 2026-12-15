@@ -1,35 +1,20 @@
 /* Кнопка с QR-кодом: открывает модалку, плавно закрывает по фону, крестику и Esc.
-   Пока модалка открыта, снег переносится внутрь диалога — так он рисуется поверх
-   затемнения и продолжает идти, а не замирает за подложкой. */
+   Снег модалку не трогает: он остаётся на своём фоновом слое и продолжает идти,
+   просто чуть приглушается затемнением, как и вся страница. */
 (() => {
   const dialog = document.getElementById('qr-dialog');
   const opener = document.querySelector('[data-qr-open]');
   if (!dialog || !opener) return;
 
   const card = dialog.querySelector('.qr-card');
-  const snow = document.getElementById('snow');
-  const snowHome = snow ? snow.parentNode : null;
-  const snowAnchor = snow ? snow.nextSibling : null;
-
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   let closing = false;
   let closeTimer = 0;
-
-  const mountSnow = () => {
-    if (snow && snow.parentNode !== dialog) dialog.insertBefore(snow, dialog.firstChild);
-  };
-
-  const unmountSnow = () => {
-    if (snow && snowHome && snow.parentNode === dialog) {
-      snowHome.insertBefore(snow, snowAnchor);
-    }
-  };
 
   const finishClose = () => {
     clearTimeout(closeTimer);
     closeTimer = 0;
     closing = false;
-    unmountSnow();
     dialog.classList.remove('is-closing');
     dialog.close();
   };
@@ -60,7 +45,6 @@
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
     }
-    mountSnow();
   });
 
   /* анимация закрытия закончилась — убираем диалог */
@@ -90,6 +74,5 @@
   dialog.addEventListener('close', () => {
     closing = false;
     dialog.classList.remove('is-closing');
-    unmountSnow();
   });
 })();
