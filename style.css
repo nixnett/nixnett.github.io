@@ -293,7 +293,7 @@ h1 .accent {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 16px;
   margin-top: clamp(26px, 3.4vw, 36px);
 }
 
@@ -351,72 +351,72 @@ h1 .accent {
 }
 
 .pill::before {
-  top: -4px;
+  top: -10px;
   left: 14%;
   width: 66%;
-  height: 9px;
-  background-image: url("snow/snow-pill.svg?v=1");
+  height: 12px;
+  background-image: url("snow/snow-pill.svg?v=2");
   filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.22));
 }
 
 .qr-btn::before {
   top: -6px;
-  left: -2px;
-  width: 46px;
-  height: 48px;
-  background-image: url("snow/snow-round.svg?v=1");
+  left: -6px;
+  width: 54px;
+  height: 54px;
+  background-image: url("snow/snow-round.svg?v=2");
   filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.26));
 }
 
 .tag:nth-child(1)::before {
-  top: -4px;
+  top: -10px;
   left: 15%;
   width: 68%;
-  height: 9px;
-  background-image: url("snow/snow-tag1.svg?v=1");
+  height: 12px;
+  background-image: url("snow/snow-tag1.svg?v=2");
   filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
 .tag:nth-child(2)::before {
-  top: -4px;
+  top: -10px;
   left: 12%;
   width: 72%;
-  height: 9px;
-  background-image: url("snow/snow-tag2.svg?v=1");
+  height: 12px;
+  background-image: url("snow/snow-tag2.svg?v=2");
   filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
 .tag:nth-child(3)::before {
-  top: -4px;
+  top: -10px;
   left: 18%;
   width: 64%;
-  height: 9px;
-  background-image: url("snow/snow-tag3.svg?v=1");
+  height: 12px;
+  background-image: url("snow/snow-tag3.svg?v=2");
   filter: drop-shadow(0 1px 2px rgba(5, 12, 22, 0.2));
 }
 
 .btn-primary::before {
-  top: -9px;
+  top: -18px;
   left: 8%;
   width: 84%;
-  height: 17px;
-  background-image: url("snow/snow-primary.svg?v=1");
+  height: 20px;
+  background-image: url("snow/snow-primary.svg?v=2");
   filter: drop-shadow(0 2px 3px rgba(5, 12, 22, 0.22));
 }
 .btn-ghost::before {
-  top: -6px;
+  top: -14px;
   left: 6%;
   width: 88%;
   height: 16px;
-  background-image: url("snow/snow-ghost.svg?v=1");
+  background-image: url("snow/snow-ghost.svg?v=2");
   filter: drop-shadow(0 2px 3px rgba(5, 12, 22, 0.24));
 }
 
 .panel::after {
-  top: -8px;
+  top: -21px;
   left: 6%;
   width: 88%;
-  height: 19px;
+  height: 24px;
   z-index: 2;
-  background-image: url("snow/snow-panel.svg?v=1");
+  background-image: url("snow/snow-panel.svg?v=2");
   filter: drop-shadow(0 2px 4px rgba(5, 12, 22, 0.28));
 }
 
@@ -672,8 +672,8 @@ footer .shell {
   .qr-btn { width: 38px; height: 38px; }
   .qr-btn svg { width: 18px; height: 18px; }
   .btn { width: 100%; }
-  .pill::before { top: -4px; height: 8px; }
-  .qr-btn::before { top: -5.4px; left: -1.8px; width: 41.6px; height: 43.4px; }
+  .pill::before { top: -9px; height: 11px; }
+  .qr-btn::before { top: -5.43px; left: -5.43px; width: 48.86px; height: 48.86px; }
   .card-grid { padding: 36px 0 22px; }
   .lead { margin-top: 2px; }
   h1 { letter-spacing: -0.03em; }
